@@ -5,6 +5,10 @@ name: CI
 on:
   push:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   code-lint:
     uses: ./.github/workflows/lint_and_test.yml
