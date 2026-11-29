@@ -2,6 +2,9 @@
 
 name: Docker Build and Push
 
+permissions:
+  issues: write
+
 on:
   # push:
   workflow_call:
@@ -28,6 +31,15 @@ jobs:
 
       # - name: Set up Docker Buildx
       #   uses: docker/setup-buildx-action@v4
+
+      - name: Manual Workflow Approval
+        uses: trstringer/manual-approval@v1
+        with:
+          secret: ${{ github.TOKEN }}
+          approvers: abhiram-labs
+          minimum-approvals: 1
+          issue-title: "Approve Docker Image Build and Push"
+          issue-body: "Please approve or deny the Docker image build and push."
 
       - name: Build and push
         uses: docker/build-push-action@v7
