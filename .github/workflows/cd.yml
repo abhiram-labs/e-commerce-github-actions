@@ -22,11 +22,6 @@ jobs:
           username: ${{vars.DOCKERHUB_USERNAME}}
           password: ${{secrets.DOCKERHUB_TOKEN}}
 
-      - name: Run Container
-        run: docker compose up -d
-
-      # OR
-
       - name: Run SSH
         uses: appleboy/ssh-action@v1.2.1
         with:
@@ -38,3 +33,9 @@ jobs:
             git clone
             docker compose up -d
             echo "Deployment Successuful"
+
+      # OR
+
+      
+      - name: Run Container
+        run: docker compose up -d
