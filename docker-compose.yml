@@ -1,0 +1,5 @@
+services:
+  app:
+    image: abhiramlabs/ecom-app-github-actions:latest
+    ports:
+      - "80:80"

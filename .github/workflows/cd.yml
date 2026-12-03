@@ -1,0 +1,40 @@
+# Goal: To deploy the built and tested image to a serer
+
+name: CD
+
+on:
+  workflow_dispatch:
+  # workflow_call:
+
+jobs:
+  deploy:
+    runs-on: first-runner-label
+    steps:
+      - name: Code Checkout
+        run: actions/checkout@v7
+
+      - name: Docker setup
+        uses: docker/setup-docker-action@v5
+
+      - name: Docker login  
+        uses: docker/login-action@v4
+        with:
+          username: ${{vars.DOCKERHUB_USERNAME}}
+          password: ${{secrets.DOCKERHUB_TOKEN}}
+
+      - name: Run Container
+        run: docker compose up -d
+
+      # OR
+
+      - name: Run SSH
+        uses: appleboy/ssh-action@v1.2.1
+        with:
+          host: ${{secrets.HOST}}  # the Public IP of Ec2 instance/ server we want to deploy
+          username: ${{secrets.USERNAME}}  # username of user - ubuntu etc
+          key: ${{secrets.key}}  # private key
+          port: ${{secrets.PORT}}  # port-22 (we are doing SSH)
+          script: |
+            git clone
+            docker compose up -d
+            echo "Deployment Successuful"
