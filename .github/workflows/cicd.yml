@@ -1,36 +1,27 @@
-# Goal: To build a CI/CD pipeline (just dummy)
-name: CICD Demo
+# Goal: To run the CI for this project
+
+name: CI
 
 on:
-  # push:
-  workflow_dispatch:
+  push:
+
+permissions:
+  contents: read
+  issues: write
 
 jobs:
-  #CI
+  # Code
   code:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Clone the code
-        run: echo "Code Cloned"
-        
-  build:
-    needs: code
-    runs-on: ubuntu-latest
-    steps:
-      - name: Build the code with Docker
-        run: echo "Code Built"
-  
-  test:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Test the Application
-        run: echo "Test Passed"
+    uses: ./.github/workflows/lint_and_test.yml
 
-  #CD
+  # Build
+  build-and-push:
+    secrets: inherit 
+    needs: code-lint
+    uses: ./.github/workflows/docker.yml
+
+  # Deploy
   deploy:
-    needs: [code,build,test]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy the app on Server
-        run: echo "Application Deployed"
+    secrets: inherit
+    needs: [code, build-and-push]
+    uses: ./.github/workflows/cd.yml
