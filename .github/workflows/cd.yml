@@ -22,20 +22,19 @@ jobs:
           username: ${{vars.DOCKERHUB_USERNAME}}
           password: ${{secrets.DOCKERHUB_TOKEN}}
 
-      - name: Run SSH
-        uses: appleboy/ssh-action@v1.2.1
-        with:
-          host: ${{secrets.HOST}}  # the Public IP of Ec2 instance/ server we want to deploy
-          username: ${{secrets.USERNAME}}  # username of user - ubuntu etc
-          key: ${{secrets.key}}  # private key
-          port: ${{secrets.PORT}}  # port-22 (we are doing SSH)
-          script: |
-            git clone
-            docker compose up -d
-            echo "Deployment Successuful"
+      # - name: Run SSH
+      #   uses: appleboy/ssh-action@v1.2.1
+      #   with:
+      #     host: ${{secrets.HOST}}  # the Public IP of Ec2 instance/ server we want to deploy
+      #     username: ${{secrets.USERNAME}}  # username of user - ubuntu etc
+      #     key: ${{secrets.key}}  # private key
+      #     port: ${{secrets.PORT}}  # port-22 (we are doing SSH)
+      #     script: |
+      #       git clone
+      #       docker compose up -d
+      #       echo "Deployment Successuful"
 
       # OR
 
-      
       - name: Run Container
         run: docker compose up -d
