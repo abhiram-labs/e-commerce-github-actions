@@ -19,4 +19,5 @@ jobs:
     uses: ./.github/workflows/docker.yml
 
   deploy:
+    needs: build-and-push
     uses: ./.github/workflows/cd.yml
