@@ -18,5 +18,5 @@ jobs:
     needs: code-lint
     uses: ./.github/workflows/docker.yml
 
-  # deploy:
-    # uses: /.github/workflows/cd.yml
+  deploy:
+    uses: /.github/workflows/cd.yml
