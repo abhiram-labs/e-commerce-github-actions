@@ -40,4 +40,4 @@ jobs:
       # OR
 
       - name: Run Container
-        run: docker compose up -d
+        run: docker compose up -d --build --force-recreate
