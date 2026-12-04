@@ -1,6 +1,6 @@
 # Goal: To run the CI/CD for this project
 
-name: CI
+name: CICD
 
 on:
   push:
