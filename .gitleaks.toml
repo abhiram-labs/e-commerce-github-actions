@@ -1,0 +1,29 @@
+title = "E-com Project Gitleaks Configuration"
+
+# 1. Extend the built-in default ruleset
+[extend]
+useDefault = true
+
+# 2. Define custom detection rules
+[[rules]]
+id = "custom-internal-api-key"
+description = "Detects internal API keys starting with 'myorg_'"
+regex = '''secret-[a-zA-Z0-9]{32}'''
+entropy = 3.5
+keywords = ["myorg_", "secret"]
+
+# 3. Exclude false positives, test files, or rotated secrets
+[allowlist]
+description = "Global allowlist"
+paths = [
+    '''go\.sum''',
+    '''(.*)?test\.go''',
+    '''testdata/.*'''
+]
+regexes = [
+    '''myorg_EXAMPLEKEY12345678901234567890'''
+]
+stopwords = [
+    "EXAMPLE",
+    "DUMMY"
+]
