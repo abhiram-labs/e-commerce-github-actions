@@ -17,8 +17,8 @@ jobs:
       - name: Code Checkout
         uses: actions/checkout@v7
 
-      - name: Docker setup
-        uses: docker/setup-docker-action@v5
+      # - name: Docker setup
+        # uses: docker/setup-docker-action@v5
 
       # if we dont do docker login, we wont be able to push the image to dockerhub
       - name: Docker login  
