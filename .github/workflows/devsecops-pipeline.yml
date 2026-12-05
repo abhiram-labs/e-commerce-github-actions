@@ -36,7 +36,7 @@ jobs:
   # Build
   build-and-scan:
     secrets: inherit 
-    needs: code
+    needs: dependency-scan
     uses: ./.github/workflows/trivy_scan.yml
 
   # # Deploy
