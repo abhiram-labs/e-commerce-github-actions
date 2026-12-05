@@ -42,13 +42,17 @@ jobs:
       #     severity: 'CRITICAL'        # Reports only critical vulnerabilities.
 
 
+      # .trivyignore file is used to ignore the vulnerabilities that are not relevant to the project. 
+      # It helps to reduce noise in the scan results and focus on the vulnerabilities that matter.
+
       # Testing Trivy HIGH and CRITICAL OS vulnerability scanning for testing .trivyignore.
       - name: Trivy Scanner
         uses: aquasecurity/trivy-action@0.35.0
         with:
           image-ref: ${{vars.DOCKERHUB_USERNAME}}/ecom-app-github-actions:latest
-          format: 'table'
-          exit-code: '1'
-          ignore-unfixed: true
-          vuln-type: 'os'
-          severity: 'HIGH,CRITICAL'
+          format: 'table'              # table format
+          exit-code: '1'               # Fail if matching vulnerabilities are found
+          ignore-unfixed: true         # Ignore vulnerabilities without an available fix
+          vuln-type: 'os'              # Scan OS package vulnerabilities 
+          severity: 'HIGH,CRITICAL'    # Scan for HIGH and CRITICAL
+          # trivyignores: '.trivyignore' # Path to the .trivyignore file
