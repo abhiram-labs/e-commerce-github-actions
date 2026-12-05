@@ -30,15 +30,25 @@ jobs:
           tags: ${{vars.DOCKERHUB_USERNAME}}/ecom-app-github-actions:latest
           load: true # to Load the built image into the runner's local Docker environment
 
-      - name: Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@v0.36.0
-        # continue-on-error: true # to avoid the workflow failure if any vulnerabilities are found, we should not do this
+      # - name: Trivy vulnerability scanner
+      #   uses: aquasecurity/trivy-action@v0.36.0
+      #   # continue-on-error: true # to avoid the workflow failure if any vulnerabilities are found, we should not do this
+      #   with:
+      #     image-ref: ${{vars.DOCKERHUB_USERNAME}}/ecom-app-github-actions:latest  # Specifies the Docker image to scan.
+      #     format: 'table'             # the output will be in table format, other options: json, template, cyclonedx, spdx, sarif
+      #     exit-code: '1'              # Fail on CRITICAL OS/library matching vulnerabilities; Exit codes: 0 = pass, 1 = fail, 2 = fail on HIGH/CRITICAL.
+      #     ignore-unfixed: true        # Ignores vulnerabilities without an available fix.
+      #     vuln-type: 'os,library'     # Scans OS packages and application libraries.
+      #     severity: 'CRITICAL'        # Reports only critical vulnerabilities.
+
+
+      # Testing Trivy HIGH and CRITICAL OS vulnerability scanning for testing .trivyignore.
+      - name: Trivy Scanner
+        uses: aquasecurity/trivy-action@0.35.0
         with:
-          image-ref: ${{vars.DOCKERHUB_USERNAME}}/ecom-app-github-actions:latest  # Specifies the Docker image to scan.
-          format: 'table'             # the output will be in table format, other options: json, template, cyclonedx, spdx, sarif
-          exit-code: '1'              # Fail the workflow if Trivy finds vulnerabilities 
-                                      # matching the specified severity (CRITICAL), vulnerability types (OS and library), and ignores unfixed vulnerabilities.
-                                      # Other options: 0 (always succeed), 1 (fail on any vulnerability), 2 (fail on vulnerabilities with high or critical severity)
-          ignore-unfixed: true        # Ignores vulnerabilities without an available fix.
-          vuln-type: 'os,library'     # Scans OS packages and application libraries.
-          severity: 'CRITICAL'        # Reports only critical vulnerabilities.
+          image-ref: ${{vars.DOCKERHUB_USERNAME}}/ecom-app-github-actions:latest
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: 'os'
+          severity: 'HIGH,CRITICAL'
