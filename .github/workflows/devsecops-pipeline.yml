@@ -22,6 +22,11 @@ jobs:
     uses: ./.github/workflows/sonar-scan.yml
     secrets: inherit
 
+  # Dependency Scan
+  dependency-scan:
+    needs: sast
+    uses: ./.github/workflows/dependency_scan.yml
+
   # # Build
   # build-and-push:
   #   secrets: inherit 
