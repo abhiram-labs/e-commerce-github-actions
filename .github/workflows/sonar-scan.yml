@@ -1,0 +1,19 @@
+# Goal: To scan the static code for SAST and code related issues using SonaqQube
+
+name: Sonar Scan
+
+on:
+  workflow_call:
+
+jobs:
+  sast-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code Checkout
+        uses: actions/checkout@v7
+
+      - name: SonarQube Server Scan
+        uses: SonarSource/sonarqube-scan-action@v8.2.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}  # https://sonarcloud.io/
