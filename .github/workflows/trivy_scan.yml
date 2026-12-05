@@ -34,11 +34,11 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         # continue-on-error: true # to avoid the workflow failure if any vulnerabilities are found, we should not do this
         with:
-          image-ref: ${{vars.DOCKERHUB_USERNAME}}/ecom-app-github-actions:latest
+          image-ref: ${{vars.DOCKERHUB_USERNAME}}/ecom-app-github-actions:latest  # Specifies the Docker image to scan.
           format: 'table'             # the output will be in table format, other options: json, template, cyclonedx, spdx, sarif
-          exit-code: '1'              # If vulnerabilities are found, the action will exit with code 1, causing the workflow to fail. 
-                                      # Other options: 0 (always succeed), 1 (fail on any vulnerability), 2 (fail on high or critical vulnerabilities)
-          ignore-unfixed: true        # If set to true, the action will ignore vulnerabilities that do not have a fix available.
-          vuln-type: 'os,library'     # The types of vulnerabilities to scan for. Options: os, library, or both (os,library).
-          severity: 'CRITICAL'        # Only CRITICAL vulnerabilities will be reported, if CRITICAL error found, the workflow will fail.
-        
+          exit-code: '1'              # Fail the workflow if Trivy finds vulnerabilities 
+                                      # matching the specified severity (CRITICAL), vulnerability types (OS and library), and ignores unfixed vulnerabilities.
+                                      # Other options: 0 (always succeed), 1 (fail on any vulnerability), 2 (fail on vulnerabilities with high or critical severity)
+          ignore-unfixed: true        # Ignores vulnerabilities without an available fix.
+          vuln-type: 'os,library'     # Scans OS packages and application libraries.
+          severity: 'CRITICAL'        # Reports only critical vulnerabilities.
