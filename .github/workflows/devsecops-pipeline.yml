@@ -32,6 +32,12 @@ jobs:
   #   secrets: inherit 
   #   needs: code
   #   uses: ./.github/workflows/docker.yml
+  
+  # Build
+  build-and-scan:
+    secrets: inherit 
+    needs: code
+    uses: ./.github/workflows/trivy_scan.yml
 
   # # Deploy
   # deploy:
