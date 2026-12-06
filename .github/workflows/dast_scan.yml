@@ -1,0 +1,26 @@
+# Goal: To scan the dynamic deployed running application
+
+name: DAST
+
+on:
+  workflow_call:
+
+jobs:
+  dast:
+    runs-on: ubuntu-latest # GitHub-hosted or self-hosted runner, as long as it can reach the deployed app
+    steps:
+      - name: Code Checkout
+        uses: actions/checkout@v7
+
+      - name: Wait for the services to be healthy
+        run: |
+          timeout 60s sh -c 'until curl -sf http://${{ secrets.EC2_HOST }}:80 > /dev/null; do sleep 2; done'
+          # Wait up to 60 seconds, checking the app every 2 seconds until port 80 responds
+
+      - name: OWASP ZAP Dast scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          target: 'http://${{ secrets.EC2_HOST }}'  # The URL of the deployed application to scan
+          fail_action: false            # Do not fail the workflow if vulnerabilities are found, but report them in the output
+          allow_issue_writing: false    # the issues will not be written to the GitHub repository, but will be available in the report

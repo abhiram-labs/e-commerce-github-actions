@@ -1,3 +1,4 @@
+# These were skipped because project demands the image 3.13 slim
 CVE-2026-107494
 CVE-2026-124709
 CVE-2026-124851
