@@ -55,4 +55,4 @@ jobs:
           ignore-unfixed: true         # Ignore vulnerabilities without an available fix
           vuln-type: 'os'              # Scan OS package vulnerabilities 
           severity: 'HIGH,CRITICAL'    # Scan for HIGH and CRITICAL
-          # trivyignores: '.trivyignore' # Path to the .trivyignore file
+          # trivyignores: '.trivyignore' # Path to the .trivyignore file, no need to specify, trivy will automatically look for it in the root of the project
